@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "har-header-audit"
+version = "0.1.0"
+description = "Audit a HAR capture for weak security headers, unsafe cookies and sensitive responses that may be cached."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "skycat-jing" }]
+keywords = ["har", "security-headers", "csp", "hsts", "cookies", "web-security"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.scripts]
+har-header-audit = "har_header_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+har_header_audit = ["py.typed"]
